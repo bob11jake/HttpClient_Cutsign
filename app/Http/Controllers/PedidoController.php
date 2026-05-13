@@ -184,10 +184,18 @@ class PedidoController extends Controller
                 return response()->json(['success' => true]);
             }
 
-            return response()->json(['success' => false, 'mensaje' => 'Error en la API al registrar el pago'], 400);
+            $errorData = $response->json();
+            $mensajeApi = $errorData['mensaje'] ?? $response->body();
+            return response()->json([
+                'success' => false, 
+                'mensaje' => 'Error en la API: ' . $mensajeApi
+            ], 400);
 
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'mensaje' => 'Error de conexión'], 500);
+            return response()->json([
+                'success' => false, 
+                'mensaje' => 'Error de conexión con la API backend: ' . $e->getMessage()
+            ], 500);
         }
     }
 }
