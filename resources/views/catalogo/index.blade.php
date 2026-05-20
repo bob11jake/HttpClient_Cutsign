@@ -187,7 +187,7 @@
                                     </p>
 
                                     <div class="price">
-                                        Nivel: {{ $producto['nivel'] }} | Orden: {{ $producto['orden_nodo'] }}
+                                        Nivel: {{ $producto['nivel'] }} | Cupos: {{ $producto['stock'] ?? 0 }}
                                     </div>
 
                                     <a href="{{ route('catalogo.show', $producto['id_nodo']) }}" class="btn-detail">

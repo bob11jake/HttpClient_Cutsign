@@ -174,22 +174,29 @@ class AuthController extends Controller
         try {
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $token,
-            ])->put($this->apiUrl . '/admin/usuarios/update', [
-                'id' => $user['id'],
+            ])->put($this->apiUrl . '/perfil/actualizar', [
                 'name' => $request->name,
                 'email' => $request->email,
             ]);
 
             if ($response->successful()) {
-                // Actualizar datos en sesión
-                $user['name'] = $request->name;
-                $user['email'] = $request->email;
-                $request->session()->put('auth_user', $user);
+                $data = $response->json();
+                // Actualizar datos en sesión con los datos de la API
+                $updatedUser = $data['user'] ?? $user;
+                $updatedUser['name'] = $request->name;
+                $updatedUser['email'] = $request->email;
+                // Preservar imagen de perfil de la sesión
+                if (isset($user['imagen_perfil'])) {
+                    $updatedUser['imagen_perfil'] = $user['imagen_perfil'];
+                }
+                $request->session()->put('auth_user', $updatedUser);
 
                 return redirect()->route('perfil.index')->with('success', 'Datos actualizados correctamente.');
             }
 
-            return back()->with('error', 'Error al actualizar los datos.');
+            $errorData = $response->json();
+            $errorMsg = $errorData['message'] ?? 'Error al actualizar los datos.';
+            return back()->with('error', $errorMsg);
 
         } catch (\Exception $e) {
             return back()->with('error', 'No se pudo conectar con la API.');
@@ -202,7 +209,6 @@ class AuthController extends Controller
     public function actualizarPassword(Request $request)
     {
         $token = $request->session()->get('auth_token');
-        $user = $request->session()->get('auth_user');
 
         if (!$token) {
             return redirect()->route('auth.login.form')->with('error', 'Debes iniciar sesión.');
@@ -215,8 +221,7 @@ class AuthController extends Controller
         try {
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $token,
-            ])->put($this->apiUrl . '/admin/usuarios/update', [
-                'id' => $user['id'],
+            ])->put($this->apiUrl . '/perfil/password', [
                 'password' => $request->password,
                 'password_confirmation' => $request->password_confirmation,
             ]);
@@ -225,7 +230,9 @@ class AuthController extends Controller
                 return redirect()->route('perfil.index')->with('success', 'Contraseña actualizada correctamente.');
             }
 
-            return back()->with('error', 'Error al actualizar la contraseña.');
+            $errorData = $response->json();
+            $errorMsg = $errorData['message'] ?? 'Error al actualizar la contraseña.';
+            return back()->with('error', $errorMsg);
 
         } catch (\Exception $e) {
             return back()->with('error', 'No se pudo conectar con la API.');

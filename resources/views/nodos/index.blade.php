@@ -16,6 +16,9 @@
     @csrf
     <input type="number" name="id_tema" placeholder="ID Tema" class="form-control col" required>
     <input type="text" name="nombre_nodo" placeholder="Nombre Nodo" class="form-control col" required>
+    <input type="number" name="nivel" placeholder="Nivel" class="form-control col" required>
+    <input type="number" name="orden_nodo" placeholder="Orden" class="form-control col" required>
+    <input type="number" name="stock" placeholder="Cupos" class="form-control col" required>
     <button class="btn btn-primary col">Guardar</button>
 </form>
 
@@ -25,6 +28,9 @@
         <th>ID</th>
         <th>ID Tema</th>
         <th>Nombre</th>
+        <th>Nivel</th>
+        <th>Orden</th>
+        <th>Cupos</th>
         <th>Acciones</th>
     </tr>
 
@@ -43,6 +49,27 @@
         <td>
             <input type="text" name="nombre_nodo" 
                    value="{{ $n['nombre_nodo'] }}" 
+                   form="form{{ $n['id_nodo'] }}" 
+                   class="form-control">
+        </td>
+
+        <td>
+            <input type="number" name="nivel" 
+                   value="{{ $n['nivel'] }}" 
+                   form="form{{ $n['id_nodo'] }}" 
+                   class="form-control">
+        </td>
+
+        <td>
+            <input type="number" name="orden_nodo" 
+                   value="{{ $n['orden_nodo'] }}" 
+                   form="form{{ $n['id_nodo'] }}" 
+                   class="form-control">
+        </td>
+
+        <td>
+            <input type="number" name="stock" 
+                   value="{{ $n['stock'] ?? 0 }}" 
                    form="form{{ $n['id_nodo'] }}" 
                    class="form-control">
         </td>

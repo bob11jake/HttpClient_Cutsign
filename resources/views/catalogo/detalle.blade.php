@@ -303,10 +303,10 @@
 
                             <li>
                                 <span class="label">
-                                    <i class="bi bi-box"></i> Existencia (Orden)
+                                    <i class="bi bi-box"></i> Cupos
                                 </span>
                                 <span class="value">
-                                    {{ $producto['orden_nodo'] }} disponible(s)
+                                    {{ $producto['stock'] ?? 0 }} disponible(s)
                                 </span>
                             </li>
                         </ul>
